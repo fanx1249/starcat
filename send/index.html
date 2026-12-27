@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' wss://signal.zxcheng.org; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>星际传送门 · 摘星猫</title>
+    <link rel="icon" href="./brand.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <p id="guard" role="status">请在浏览器独立标签页中打开此页，并确认已启用 JavaScript。</p>
+    <header hidden>
+      <a href="/" class="brand"><img src="./brand.svg" alt="" />摘星猫</a>
+      <nav>
+        <button id="theme" aria-label="切换主题"></button
+        ><a href="/" class="back"
+          ><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>返回首页</a
+        >
+      </nav>
+    </header>
+    <main hidden>
+      <section class="hero">
+        <div>
+          <h1>星际传送门</h1>
+          <p>手机和电脑之间，原样传文件、图片和文字。</p>
+        </div>
+        <svg class="orbit" viewBox="0 0 500 240" aria-hidden="true">
+          <g transform="rotate(-16 265 140)" stroke="#584067" stroke-width="3">
+            <ellipse cx="265" cy="155" rx="196" ry="112" fill="#b69af7" />
+            <ellipse cx="265" cy="155" rx="175" ry="95" fill="#705bb0" />
+            <ellipse cx="265" cy="163" rx="159" ry="80" fill="#917cdf" stroke="none" />
+            <path
+              d="M93 111Q134 59 234 54M252 53h9"
+              fill="none"
+              stroke="#f5e9ff"
+              stroke-linecap="round"
+              stroke-width="6"
+            />
+          </g>
+          <path
+            d="M56 154Q-10 175 26 192C96 226 475 92 486 54Q491 35 432 45"
+            fill="none"
+            stroke="#fff5cc"
+            stroke-width="3"
+            stroke-dasharray="10 7"
+          />
+          <g fill="#fff" stroke="#503631" stroke-width="2.7" stroke-linejoin="round">
+            <path id="star" d="M48 72q3 16 16 17-14 3-16 18-2-15-16-18 14-2 16-17Z" />
+            <use href="#star" x="395" y="46" />
+            <use href="#star" transform="translate(380 -36) scale(.63)" />
+          </g>
+          <circle cx="88" cy="35" r="6" fill="#ff9973" stroke="#55382b" stroke-width="3" /></svg
+        ><img class="cat" src="./cat.svg" alt="戴圆眼镜的摘星猫从传送门里探出头" />
+      </section>
+      <div id="notice" role="status" hidden></div>
+      <div class="desk">
+        <section class="composer">
+          <div class="tabs">
+            <button id="filesTab" aria-pressed="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z M2 10h20" /></svg
+              >文件与图片</button
+            ><button id="textTab" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M5 8V5h14v3M12 5v14m-4 0h8" /></svg>文字与代码
+            </button>
+          </div>
+          <div id="filesPane">
+            <input id="picker" type="file" multiple hidden />
+            <button id="drop">
+              <svg class="folder" viewBox="0 0 176 110" aria-hidden="true">
+                <g stroke="#3b2b41" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M36 85 27 30Q26 23 33 23h28l10 10h63q6 0 6 8v45Z" fill="#ffb73c" />
+                  <g transform="rotate(-12 81 55)">
+                    <rect x="49" y="15" width="64" height="63" rx="6" fill="#fff" />
+                    <path d="M60 28h40m-40 10h24" fill="none" />
+                  </g>
+                  <g transform="rotate(13 112 46)">
+                    <rect x="81" y="14" width="54" height="57" rx="5" fill="#bea8ff" />
+                    <circle cx="96" cy="29" r="6" fill="#fff6c5" stroke-width="2" />
+                    <path d="m82 59 15-14 9 6 12-16 16 16v17H82Z" fill="#fff" />
+                  </g>
+                  <path
+                    d="M36 92 41 53q1-8 9-8h92q7 0 5 9l-8 37q-1 7-9 7H43q-8 0-7-6Z"
+                    fill="#ffdb6e"
+                  />
+                  <path d="M89 59q1 10 14 13-12 2-15 14-1-11-14-13 13-3 15-14Z" fill="#fff" />
+                  <path d="M13 42 8 38m11-7-2-7m140 51 8 3m-9 6 3 5" fill="none" />
+                </g>
+              </svg>
+              <strong>选择文件或图片</strong><span>可多选，也可以拖到这里</span>
+            </button>
+            <div id="draft"></div>
+          </div>
+          <div id="textPane" hidden>
+            <textarea
+              id="message"
+              spellcheck="false"
+              autocomplete="off"
+              aria-label="待发送文字"
+              placeholder="粘贴网址、写段文字，或放一段代码…"
+            ></textarea
+            ><small id="length"></small>
+          </div>
+          <div class="sendbar">
+            <span id="summary"></span
+            ><button id="send" class="primary" disabled>
+              <svg viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3" /></svg
+              ><span>发送</span>
+            </button>
+          </div>
+        </section>
+        <section class="pair">
+          <div class="title">
+            <h2 id="roomTitle">连接另一台设备</h2>
+            <button id="leave" hidden>退出</button>
+          </div>
+          <div id="lobby">
+            <p>优先使用同一局域网。当前未配置 STUN/TURN，跨网络不保证连通。</p>
+            <button id="create" class="primary wide">
+              <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></svg>创建临时房间
+            </button>
+            <div class="or">或加入已有房间</div>
+            <form id="join">
+              <input
+                id="code"
+                aria-label="8 位配对码"
+                autocomplete="off"
+                inputmode="numeric"
+                placeholder="8 位配对码"
+                maxlength="16"
+                required
+                pattern="[0-9]{8}"
+              /><button>加入</button>
+            </form>
+            <p class="hint">也可用手机相机扫码加入，请保持页面打开。</p>
+          </div>
+          <div id="room" hidden>
+            <div id="invite">
+              <canvas id="qr" aria-label="加入房间二维码"></canvas>
+              <div>
+                <small>配对码</small><strong id="digits"></strong
+                ><button id="copy">复制邀请链接</button>
+              </div>
+            </div>
+            <p id="ttl"></p>
+            <div id="peers" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+      <section id="inbox" hidden>
+        <div class="title">
+          <h2>已收到</h2>
+          <button id="clear">清空收件</button>
+        </div>
+        <div id="received"></div>
+      </section>
+      <footer>
+        <span
+          ><svg viewBox="0 0 24 24">
+            <path d="m12 2 9 4c0 10-4 13-9 16C7 19 3 16 3 6Zm-4 9 3 3 5-5" /></svg
+          >端到端加密直传 · 服务器不存文件</span
+        >
+        <details>
+          <summary>如何连接与保护隐私？</summary>
+          <p>
+            一台设备建房，另一台输入配对码或用系统相机扫码。只批准认识的设备，双方通过当面或可信渠道核对通道指纹。勾选接收方后发送，对方先看到名称与大小，同意后才传内容。不要接收或打开来历不明的文件。
+          </p>
+          <p>
+            房主可与最多 4 台设备双向互传，访客之间不能互传。配对码 10
+            分钟有效，过期或房主退出会中断传输。断开后重新加入，再次核对并从头发送。已收内容只留在本页，离开页面前请保存。
+          </p>
+          <p>
+            配对需要交换网络地址等连接信息，设备可能获知对方 IP。未启用 STUN 或
+            TURN。防火墙、访客网络或无线隔离可能阻止直连。可改用同一可信 Wi-Fi
+            或个人热点。锁屏或切到后台可能断开。
+          </p>
+        </details>
+      </footer>
+    </main>
+  </body>
+</html>

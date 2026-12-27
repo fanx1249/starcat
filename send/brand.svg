@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 82"><defs><path
+            id="spark"
+            d="M0 -23 Q3 -4 21 0 Q3 3 0 23 Q-3 3 -21 0 Q-3 -4 0 -23Z"
+            stroke-linejoin="round"
+          />
+          <g id="star" fill="#ffcf47" stroke="#402a29" stroke-width="2.8">
+            <use href="#spark" />
+          </g>
+          <symbol id="brand" viewBox="0 0 88 82">
+            <g
+              transform="translate(2 6) rotate(-7 38 35)"
+              stroke="#3c292b"
+              stroke-width="4.6"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path
+                fill="#918680"
+                d="M6 46C5 34 13 5 21 5Q27 4 37 16Q52 5 59 7Q66 10 66 31Q80 57 57 66C28 77 4 65 6 46Z"
+              />
+              <path fill="#826b61" stroke="none" d="M13 22Q21 -4 32 14L27 19ZM48 13Q64 2 63 25L55 20Z" />
+              <path stroke="none" fill="#ffbfc1" d="M17 29Q20 10 25 18L31 25ZM44 23Q57 10 57 25Z" />
+              <path
+                stroke="none"
+                fill="#866e64"
+                d="M22 52Q27 40 39 51L36 66Q18 66 22 52M54 51Q56 42 68 44Q71 51 62 59Z"
+              />
+              <path fill="#705955" stroke="none" d="M32 17Q35 32 37 18ZM40 16Q43 28 46 14Z" />
+              <g fill="#fff1d5" fill-opacity=".3">
+                <circle cx="23" cy="44" r="13" />
+                <circle cx="54" cy="44" r="13" />
+              </g>
+              <path
+                fill="none"
+                d="M36 43Q39 41 41 43M20 40V45M51 40V45M37 51H40M11 52L4 54M14 58L9 62"
+              />
+            </g>
+            <use href="#star" transform="translate(73 16) scale(.64)" stroke-width="5" />
+          </symbol></defs><use href="#brand"/></svg>

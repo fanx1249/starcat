@@ -1,0 +1,32 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+}
+.lost, .portal-back, .portal-retry {
+  font-family: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.lost {
+  color-scheme: light dark;
+  text-align: center;
+  margin: 18vh auto 0;
+  padding: 16px;
+}
+.lost h1 {font-size: clamp(24px,5vw,36px)}
+.lost a {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 20px;
+  background: #ffda73;
+  color: #38282a;
+  border-radius: 22px;
+  text-decoration: none;
+}
+.portal-back,.portal-retry {
+  display: block;
+  color:inherit;
+  font-size:14px;
+  line-height:1.5;
+  padding: 10px 5%;
+  text-decoration:none;
+}
+.portal-back:hover { text-decoration: underline }
