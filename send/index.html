@@ -74,7 +74,12 @@
             <input id="picker" type="file" multiple hidden />
             <button id="drop">
               <svg class="folder" viewBox="0 0 176 110" aria-hidden="true">
-                <g stroke="#3b2b41" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+                <g
+                  stroke="#3b2b41"
+                  stroke-width="3.3"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
                   <path d="M36 85 27 30Q26 23 33 23h28l10 10h63q6 0 6 8v45Z" fill="#ffb73c" />
                   <g transform="rotate(-12 81 55)">
                     <rect x="49" y="15" width="64" height="63" rx="6" fill="#fff" />
@@ -121,7 +126,7 @@
             <button id="leave" hidden>退出</button>
           </div>
           <div id="lobby">
-            <p>优先使用同一局域网。当前未配置 STUN/TURN，跨网络不保证连通。</p>
+            <p id="directMode">目前仅支持设备直连。建议两台设备连接同一可信 Wi-Fi 或个人热点。</p>
             <button id="create" class="primary wide">
               <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></svg>创建临时房间
             </button>
@@ -141,6 +146,7 @@
             <p class="hint">也可用手机相机扫码加入，请保持页面打开。</p>
           </div>
           <div id="room" hidden>
+            <p>目前仅支持设备直连。请保持页面打开。</p>
             <div id="invite">
               <canvas id="qr" aria-label="加入房间二维码"></canvas>
               <div>
@@ -176,9 +182,12 @@
             分钟有效，过期或房主退出会中断传输。断开后重新加入，再次核对并从头发送。已收内容只留在本页，离开页面前请保存。
           </p>
           <p>
-            配对需要交换网络地址等连接信息，设备可能获知对方 IP。未启用 STUN 或
-            TURN。防火墙、访客网络或无线隔离可能阻止直连。可改用同一可信 Wi-Fi
-            或个人热点。锁屏或切到后台可能断开。
+            目前仅支持设备直连，跨网络不保证连通。信令服务协助配对，文件名和内容不经过信令。信令服务及对方设备可能获知你的
+            IP。
+          </p>
+          <p>
+            若无法直连，请让两台设备连接同一可信 Wi-Fi
+            或个人热点，避开访客网络和无线隔离，再重新配对。锁屏或切到后台可能中断传输。
           </p>
         </details>
       </footer>
