@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<style>.connection{padding:12px 4%;color:#344566;background:#e5edff;text-align:center;font:14px/1.6 system-ui}.connection a{color:#1745ce;text-decoration:underline;text-underline-offset:3px}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f6fc">
+<title>星码头 · 免登录模拟体验</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+ <button class="brand" data-act="home"><img src="mark.svg" alt="">星码头</button>
+ <nav id="nav" aria-label="主导航"></nav>
+ <span id="mode"></span>
+ <button id="user" data-act="me" hidden></button>
+</div></header>
+<div class="connection" role="status"><span id="notice">免登录体验仅使用示例数据，刷新后重置。</span> <a href="./">连接账号服务</a></div>
+<script src="notice.js"></script>
+<main class="wrap" id="main"><p class="empty">正在打开星码头…</p></main>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<template id="art">
+<svg viewBox="0 0 424 180" aria-hidden="true" class="scene" fill="none">
+ <defs>
+ <linearGradient id="paper" x2="0.45" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#deecff"/></linearGradient>
+ <linearGradient id="fold" x2=".8" y2="1"><stop stop-color="#abcfff"/><stop offset="1" stop-color="#5689ec"/></linearGradient>
+ <linearGradient id="sun"><stop stop-color="#ffd575"/><stop offset="1" stop-color="#ff9949"/></linearGradient>
+ </defs>
+ <circle cx="297" cy="97" r="79" fill="#b8d9ff"/>
+ <circle cx="296" cy="97" r="91" stroke="#eff8ff" stroke-width="1.5" stroke-dasharray="4 7"/>
+ <path d="M40 159c52 14 133-5 152-41 17-39-51-38-44-2 10 46 126 42 176 23 50-19 109-46 64-73" stroke="#4974cc" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+ <circle cx="357" cy="65" r="33" fill="url(#sun)"/>
+ <path d="M351 156c-3-17 13-30 29-26 9-21 32-26 46-11v44h-75Z" fill="#f7fbff"/>
+ <g transform="rotate(-12 233 75)">
+ <path d="M121 50 337 42 208 147 195 88Z" fill="#184bbf" opacity=".11" transform="translate(6 13)"/>
+ <path d="M121 50 337 42 195 88Z" fill="url(#paper)"/>
+ <path d="M195 88 337 42 217 139Z" fill="url(#fold)"/>
+ <path d="m217 139 8-43 112-54Z" fill="#2556ae"/>
+ <path d="M225 96 337 42 293 151Z" fill="url(#paper)"/>
+ <path d="m121 50 216-8-112 54" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+ <path d="m277 129 9-4 5-10" stroke="#ff9648" stroke-width="5"/>
+ </g>
+ <g fill="#fff"><path d="M100 104a13 13 0 0 1 15-12 21 21 0 0 1 40 3 12 12 0 0 1 14 9Z" opacity=".85"/>
+ <path d="m275 12 3 8 9 3-9 3-3 9-3-9-9-3 9-3Zm104 72 4 11 10 3-10 4-4 10-3-10-10-4 10-3Z"/>
+ </g><path fill="#ff913f" d="m116 24 3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM320 135l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z"/>
+</svg>
+</template>
+<script src="experience.js"></script>
+<script src="app.js"></script>
+</body></html>
